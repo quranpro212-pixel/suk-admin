@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* SUK brand tokens (same remapped palettes as the storefront): emerald = wine, slate = warm
+   neutrals, amber = gold. Admin uses the system font stack — no web-font requests. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --color-emerald-50: #fdf2f5;
+  --color-emerald-100: #fae4ea;
+  --color-emerald-200: #f2c6d2;
+  --color-emerald-300: #df93a7;
+  --color-emerald-400: #ba5270;
+  --color-emerald-500: #8e2241;
+  --color-emerald-600: #6e112b;
+  --color-emerald-700: #550b20;
+  --color-emerald-800: #420818;
+  --color-emerald-900: #2e0510;
+  --color-emerald-950: #1c0209;
+
+  --color-slate-50: #fdfaf3;
+  --color-slate-100: #f7eed9;
+  --color-slate-200: #e5d4b0;
+  --color-slate-300: #cfb88a;
+  --color-slate-400: #977e6f;
+  --color-slate-500: #6f5452;
+  --color-slate-600: #543739;
+  --color-slate-700: #3d2126;
+  --color-slate-800: #2c1018;
+  --color-slate-900: #1f0810;
+  --color-slate-950: #120308;
+
+  --color-amber-50: #fefaf0;
+  --color-amber-100: #fcf0d2;
+  --color-amber-200: #f2d896;
+  --color-amber-300: #e5be5e;
+  --color-amber-400: #d8a32f;
+  --color-amber-500: #c48a1c;
+  --color-amber-600: #a36e10;
+  --color-amber-700: #7f5209;
+  --color-amber-800: #5f3c07;
+  --color-amber-900: #462b05;
+  --color-amber-950: #2b1903;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: #faf5ea;
+    color: var(--color-slate-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber-400);
+    outline-offset: 2px;
+  }
+}
+
+.suk-transition {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
