@@ -77,7 +77,8 @@ export async function relay(request: Request, opts: RelayOptions): Promise<Respo
       headers,
       body: hasBody ? await request.arrayBuffer() : undefined,
       redirect: 'manual',
-      signal: AbortSignal.timeout(25_000),
+      // Generous: on Render's free plan the API sleeps when idle and takes up to ~1 minute to wake.
+      signal: AbortSignal.timeout(70_000),
     });
   } catch {
     return json(502, 'The SUK API is unreachable. It may be starting up — try again in a moment.');

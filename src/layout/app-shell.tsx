@@ -19,7 +19,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import type { AdminOverviewDto } from '@/shared';
-import { LogoMark } from '@/components/logo';
+import { AdminLogo } from '@/components/logo';
 import { TwoFactorEnrolment } from '@/components/two-factor';
 import { Spinner } from '@/components/ui';
 import { api } from '@/lib/api';
@@ -135,12 +135,7 @@ function AppShell() {
   const sidebar = (
     <div className="h-full flex flex-col bg-[#360714] border-r-2 border-amber-400/70">
       <div className="px-5 h-16 flex items-center justify-between border-b border-white/10">
-        <span className="inline-flex items-center gap-2.5">
-          <LogoMark size={32} title={null} />
-          <span className="text-lg font-extrabold tracking-tight text-amber-300">
-            SUK <span className="text-[#F5E6C8] font-semibold">Admin</span>
-          </span>
-        </span>
+        <AdminLogo height={42} />
         <button type="button" onClick={() => setOpen(false)} className="lg:hidden p-1.5 text-amber-200" aria-label="Close menu">
           <X className="w-5 h-5" />
         </button>
@@ -175,10 +170,7 @@ function AppShell() {
           <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" className="p-1.5">
             <Menu className="w-5 h-5" />
           </button>
-          <span className="inline-flex items-center gap-2 font-extrabold">
-            <LogoMark size={26} title={null} />
-            SUK Admin
-          </span>
+          <AdminLogo height={36} />
         </header>
         <main className="p-4 sm:p-6 lg:p-8 max-w-[1400px]">
           <Outlet />

@@ -1,7 +1,7 @@
 import { ArrowLeft, Lock, Smartphone } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { LogoMark } from '@/components/logo';
+import { AdminLogo } from '@/components/logo';
 import { CodeInput } from '@/components/two-factor';
 import { Alert, TextInput } from '@/components/ui';
 import { useAdminAuth } from '@/lib/auth';
@@ -53,13 +53,10 @@ export function LoginPage() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-[#360714]">
       <div className="w-full max-w-sm bg-white rounded-xl shadow-xl overflow-hidden">
         <div className="px-6 py-5 bg-[#420818] border-b-2 border-amber-400">
-          <p className="text-lg font-extrabold text-amber-300 flex items-center gap-2.5">
-            <LogoMark size={34} title={null} />
-            <span>
-              SUK <span className="text-[#F5E6C8] font-semibold">Admin Console</span>
-            </span>
-          </p>
-          <p className="text-xs text-[#DFC99B] mt-1.5 flex items-center gap-1">
+          <h1>
+            <AdminLogo height={52} label="Admin Console" />
+          </h1>
+          <p className="text-xs text-[#DFC99B] mt-2.5 flex items-center gap-1">
             <Lock className="w-3 h-3" aria-hidden="true" /> Authorised staff only. All actions are audited.
           </p>
         </div>
